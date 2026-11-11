@@ -83,16 +83,21 @@ def b_function(matrix):
     """Задание 6: Сумма элементов каждого столбца и строки"""
     print("\n--- Суммы строк и столбцов ---")
     print("Суммы строк:")
-    # axis=1 означает "сжимать по строкам" (т.е. считать сумму в каждой строке)
     row_sums = np.sum(matrix, axis=1)
     for i, s in enumerate(row_sums):
         print(f"  Строка {i}: {s}")
 
     print("Суммы столбцов:")
-    # axis=0 означает "сжимать по столбцам" (т.е. считать сумму в каждом столбце)
     col_sums = np.sum(matrix, axis=0)
     for j, s in enumerate(col_sums):
         print(f"  Столбец {j}: {s}")
+
+
+def c_function(matrix):
+    print("\n--- Сумма элементов выше главной диагонали ---")
+    upper_triangle = np.triu(matrix, k=1)
+    total_sum = np.sum(upper_triangle)
+    print(f"Сумма элементов выше главной диагонали: {total_sum}")
 
 
 def functions_menu():
@@ -109,10 +114,12 @@ def functions_menu():
         if choice == '0':
             break
         elif choice == 'a':
-            a_function(matrix)  # <--- ВЫЗОВ
+            a_function(matrix)
         elif choice == 'b':
-            b_function(matrix)  # <--- ВЫЗОВ
-        elif choice in ['c', 'd', 'e']:
+            b_function(matrix)
+        elif choice == 'c':
+            c_function(matrix)
+        elif choice in ['d', 'e']:
             print(f"Функция {choice} пока в разработке")
         else:
             print("Неверный ввод")
