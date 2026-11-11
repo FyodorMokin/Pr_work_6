@@ -1,6 +1,25 @@
-def input_size():
-    print("Функция ввода размера в разработке.")
+import numpy as np
+import random
 
+N = 0
+M = 0
+
+def input_size():
+    global M, N
+    print("\n--- Ввод размера массива ---")
+    while True:
+        try:
+            m_input = int(input("Введите количество строк (M): "))
+            n_input = int(input("Введите количество столбцов (N): "))
+            if m_input > 0 and n_input > 0:
+                M = m_input
+                N = n_input
+                print(f"Размер матрицы установлен: {M} x {N}")
+                break
+            else:
+                print("Ошибка: размеры должны быть больше нуля.")
+        except ValueError:
+            print("Ошибка: нужно ввести целые числа.")
 
 def create_matrix():
     print("Функция создания массива в разработке.")
@@ -48,7 +67,7 @@ def main():
         elif choice == '4':
             functions_menu()
         elif choice == '5':
-            print("Выход4")
+            print("Выход")
             break
         else:
             print("Неверный ввод")
