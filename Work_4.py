@@ -1,6 +1,7 @@
 import numpy as np
 import random
 
+matrix = None
 N = 0
 M = 0
 
@@ -21,8 +22,45 @@ def input_size():
         except ValueError:
             print("Ошибка: нужно ввести целые числа.")
 
+
 def create_matrix():
-    print("Функция создания массива в разработке.")
+    global matrix, M, N
+    if M == 0 or N == 0:
+        print("\nСначала задайте размер массива (Пункт 1 главного меню)!")
+        return
+
+    print("\n--- Создание массива ---")
+    print("1. Заполнить вручную")
+    print("2. Заполнить случайными числами (от 0 до 100)")
+    print("0. Назад")
+
+    choice = input("Выберите способ: ")
+
+    if choice == '1':
+        print(f"Введите элементы матрицы {M}x{N} построчно:")
+        temp_matrix = []
+        for i in range(M):
+            row = []
+            for j in range(N):
+                while True:
+                    try:
+                        val = int(input(f"Элемент [{i}][{j}]: "))
+                        row.append(val)
+                        break
+                    except ValueError:
+                        print("Нужно ввести целое число!")
+            temp_matrix.append(row)
+        matrix = np.array(temp_matrix)
+        print("Массив успешно создан!")
+
+    elif choice == '2':
+        matrix = np.random.randint(0, 101, size=(M, N))
+        print("Массив заполнен случайными числами!")
+
+    elif choice == '0':
+        return
+    else:
+        print("Неверный ввод.")
 
 
 def view_matrix():
