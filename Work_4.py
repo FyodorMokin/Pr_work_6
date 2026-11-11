@@ -101,10 +101,19 @@ def c_function(matrix):
 
 
 def d_function(matrix):
-    print("\n--- Задание 11: Кол-во отрицательных ниже главной диагонали ---")
+    print("\n--- Кол-во отрицательных ниже главной диагонали ---")
     lower_triangle = np.tril(matrix, k=-1)
     count = np.sum(lower_triangle < 0)
     print(f"Количество отрицательных элементов ниже главной диагонали: {count}")
+
+
+def e_function(matrix):
+    print("\n--- Поменять местами первый и последний столбец ---")
+    print("Матрица до замены:")
+    print(matrix)
+    matrix[:, [0, -1]] = matrix[:, [-1, 0]]
+    print("\nМатрица после замены:")
+    print(matrix)
 
 
 def functions_menu():
@@ -129,7 +138,7 @@ def functions_menu():
         elif choice == 'd':
             d_function(matrix)
         elif choice == 'e':
-            print(f"Функция {choice} пока в разработке")
+            e_function(matrix)
         else:
             print("Неверный ввод")
 
