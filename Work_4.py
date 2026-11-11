@@ -64,7 +64,12 @@ def create_matrix():
 
 
 def view_matrix():
-    print("Функция просмотра массива в разработке.")
+    global matrix
+    print("\n--- Текущий массив ---")
+    if matrix is None:
+        print("Массив еще не создан!")
+    else:
+        print(matrix)
 
 
 def functions_menu():
