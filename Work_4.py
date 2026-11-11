@@ -100,6 +100,13 @@ def c_function(matrix):
     print(f"Сумма элементов выше главной диагонали: {total_sum}")
 
 
+def d_function(matrix):
+    print("\n--- Задание 11: Кол-во отрицательных ниже главной диагонали ---")
+    lower_triangle = np.tril(matrix, k=-1)
+    count = np.sum(lower_triangle < 0)
+    print(f"Количество отрицательных элементов ниже главной диагонали: {count}")
+
+
 def functions_menu():
     while True:
         print("\n--- МЕНЮ ФУНКЦИЙ ---")
@@ -119,7 +126,9 @@ def functions_menu():
             b_function(matrix)
         elif choice == 'c':
             c_function(matrix)
-        elif choice in ['d', 'e']:
+        elif choice == 'd':
+            d_function(matrix)
+        elif choice == 'e':
             print(f"Функция {choice} пока в разработке")
         else:
             print("Неверный ввод")
