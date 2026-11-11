@@ -72,11 +72,27 @@ def view_matrix():
         print(matrix)
 
 
-def task_4_odd_indices(matrix):
+def a_function(matrix):
     print("\n--- Сумма элементов с нечетными индексами ---")
-    odd_elements = matrix[1::2, 1::2]
+    odd_elements = matrix[0::2, 0::2]
     total_sum = np.sum(odd_elements)
     print(f"Сумма элементов с нечетными индексами [i][j]: {total_sum}")
+
+
+def b_function(matrix):
+    """Задание 6: Сумма элементов каждого столбца и строки"""
+    print("\n--- Суммы строк и столбцов ---")
+    print("Суммы строк:")
+    # axis=1 означает "сжимать по строкам" (т.е. считать сумму в каждой строке)
+    row_sums = np.sum(matrix, axis=1)
+    for i, s in enumerate(row_sums):
+        print(f"  Строка {i}: {s}")
+
+    print("Суммы столбцов:")
+    # axis=0 означает "сжимать по столбцам" (т.е. считать сумму в каждом столбце)
+    col_sums = np.sum(matrix, axis=0)
+    for j, s in enumerate(col_sums):
+        print(f"  Столбец {j}: {s}")
 
 
 def functions_menu():
@@ -93,9 +109,11 @@ def functions_menu():
         if choice == '0':
             break
         elif choice == 'a':
-            task_4_odd_indices(matrix)  # <--- ВЫЗОВ
-        elif choice in ['b', 'c', 'd', 'e']:
-            print(f"Задание {choice} пока в разработке")
+            a_function(matrix)  # <--- ВЫЗОВ
+        elif choice == 'b':
+            b_function(matrix)  # <--- ВЫЗОВ
+        elif choice in ['c', 'd', 'e']:
+            print(f"Функция {choice} пока в разработке")
         else:
             print("Неверный ввод")
 
